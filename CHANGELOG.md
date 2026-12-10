@@ -7,6 +7,14 @@
 公开仓库（[FunnyNoRun/xrun-release](https://github.com/FunnyNoRun/xrun-release)）
 上的发布版为「限时版」，**自构建起 14 天有效**，过期后请到该仓库下载最新版本。
 
+
+
+## [v0.4.1] - 2026-12-10
+
+### 新增
+
+- **MCP服务器**
+
 ## [v0.4.0] - 2026-11-19
 
 ### 修复

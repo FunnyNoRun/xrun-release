@@ -33,6 +33,43 @@ chmod +x xrun-linux-amd64
 
 程序为纯静态单文件，无需安装任何运行库。
 
+## MCP 服务
+
+```bash
+./xrun mcp start                       # 后台启动 HTTP 服务
+./xrun mcp status                      # 显示 URL、PID 和日志路径
+./xrun mcp status --json               # 输出机器可读的运行状态
+./xrun mcp config --show-token         # 仅打印 Bearer token
+./xrun mcp stop                        # 停止服务
+```
+
+HTTP 采用 Streamable HTTP，默认 URL 为 `http://127.0.0.1:8765/mcp`。首启会生成随机 token。在客户端中填写 URL 和 `Authorization: Bearer <token>` 请求头。Windows 下运行 `./xrun.exe`。
+
+```bash
+./xrun mcp config                       # 查看端口和 token 配置状态
+./xrun mcp config --port 9000           # 更改端口
+./xrun mcp config --generate-token      # 生成或轮换 token
+./xrun mcp config --token-stdin         # 从 stdin 读取自定义 token，读到 EOF
+./xrun mcp start --foreground           # 前台运行，Ctrl+C 停止
+```
+
+端口和 token 保存在数据目录的 `mcp.json` 中。运行期间更改配置后，执行 `mcp stop` 和 `mcp start` 即可应用。
+
+支持 stdio 的本地客户端也可以直接启动 Xrun。客户端配置示例中的路径请替换成可执行文件的绝对路径。
+
+```json
+{
+  "mcpServers": {
+    "xrun": {
+      "command": "/absolute/path/to/xrun",
+      "args": ["mcp", "stdio"]
+    }
+  }
+}
+```
+
+stdio 由客户端管理进程，无需设置 HTTP 端口和 token。HTTP 和 stdio 均提供账号状态、跑步区域、跑步历史和单条记录、签到活动和历史、课程、当前体育课及排行榜查询。在线查询使用已有的 Xrun 登录状态，按需同步本地缓存或续期会话。默认跟随 Xrun 当前账号，也可用 `--account` 固定账号，用 `--data-dir` 指定数据目录。
+
 ## 快速上手
 
 ```bash
